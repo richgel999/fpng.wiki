@@ -46,7 +46,7 @@ For 32bpp files, match lengths 3,5,6,7,9,10 must be unused.
 
 fpng's decompressor validates all of these constraints during decompression even if the fdEC market is present, and if any of them are violated it will return `FPNG_DECODE_NOT_FPNG`.
 
-[pngcheck's](http://www.libpng.org/pub/png/apps/pngcheck.html) output on a 24bpp fpng file:
+Example [pngcheck](http://www.libpng.org/pub/png/apps/pngcheck.html) output on a 24bpp fpng file (from the downsized version of "bridge" in the README.md file):
 
 ```
 File: j:\dev\example.png (1479224 bytes)
