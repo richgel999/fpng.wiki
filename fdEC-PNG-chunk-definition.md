@@ -2,9 +2,6 @@ fpng writes PNG files containing a special "fdEC" chunk that the decompressor lo
 
 This chunk is marked as "ancillary", currently "private", and "do not copy" (see the PNG spec [here](https://www.w3.org/TR/PNG/#12Use-of-private-chunks)).
 
-Here's an example image encoded by fpng:
-![fpng encoded "bridge" image](https://github.com/richgel999/fpng/blob/main/example.png)
-
 The bytes of this PNG chunk (including the PNG chunk length/type and CRC-32 fields) are:
 
 ```
