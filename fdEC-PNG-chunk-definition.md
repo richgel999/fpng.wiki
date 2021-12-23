@@ -1,6 +1,6 @@
 fpng writes PNG files containing a special chunk that the decompressor looks for before it tries to decompress the file. This chunk is marked as "ancillary" and "private" (see the PNG spec [here](https://www.w3.org/TR/PNG/#12Use-of-private-chunks)).
 
-The bytes of this PNG chunk are:
+The bytes of this PNG chunk (including the length/type and CRC-32 fields) are:
 
 ```
 0, 0, 0, 5, 
