@@ -1,0 +1,42 @@
+fpng writes PNG files containing a special chunk that the decompressor looks for before it tries to decompress the file. This chunk is marked as "ancillary" and "private" (see the PNG spec [here](https://www.w3.org/TR/PNG/#12Use-of-private-chunks)).
+
+The bytes of this PNG chunk are:
+
+```
+0, 0, 0, 5, 
+'f', 'd', 'E', 'C', 
+82, 36, 147, 227, FPNG_FDEC_VERSION,   
+0xE5, 0xAB, 0x62, 0x99
+```
+
+The length field is 5 bytes. The first four bytes of the chunk are a random number, and the 5th byte is FPNG_FDEC_VERSION, which is 0. 
+
+The fdEC chunk must appear before the first IDAT chunk.
+
+This chunk indicates that the PNG file conforms to the follow constraints which allow for very fast, simplified, low memory decoding:
+
+* colour type must be either 2 (truecolor) or 6 (truecolor with alpha)
+* bit depth must be 8
+* compression, filter, and interlace methods must all be 0
+* Only one IDAT chunk
+
+The compressed [zlib stream](https://datatracker.ietf.org/doc/html/rfc1950) must conform to the following constraints:
+* The zlib stream (which appears at the start of the IDAT chunk) must start with 0x78, 0x01
+* The [Deflate](https://www.rfc-editor.org/rfc/rfc1951.pdf) stream can only utilize one or more raw (uncompressed) blocks, or a single dynamic block. Static Huffman tables are not supported.
+
+Constraints for uncompressed Huffman blocks:
+* All PNG filter bytes (that proceed each scanline) must be 0 (no filter).
+
+Constraints for dynamic Huffman blocks: 
+* The first scanline PNG filter byte must be 0. Subsequent scanlines must use PNG filter #2 (previous scanline).
+* The maximum permitted code size is 12 bits.
+* The LZ match length Huffman symbol table cannot have non-zero entries for unsupported match lengths
+For 24bpp files, match lengths 4,5,7,10 must be unused (i.e. have code lengths of 0 bits).
+For 32bpp files, match lengths 3,5,6,7,9,10 must be unused.
+* The LZ match distance Huffman symbol table can only have one non-zero code length. For 24bpp files, the distance symbol corresponding to match distance 3 must be 1 bit, and for 32bpp files the symbol for distance 4 must be 1 bit.
+* A single literal must be used to encode the PNG filter bytes
+* The first pixel of each scanline must be coded using 3 or 4 literals
+* Matches only occur against the previous pixel, using a match distance of 3 or 4 bytes, and must be a multiple of 3/4 bytes, and cannot cross scanlines
+* All literals for pixels must occur in groups of 3 or 4.
+
+fpng's decompressor validates all of these constraints during decompression, and if any of them are violated it will return `FPNG_DECODE_NOT_FPNG`.
