@@ -41,4 +41,4 @@ For 32bpp files, match lengths 3,5,6,7,9,10 must be unused.
 * LZ matches cannot cross scanlines.
 * Pixels must always be coded using 3 or 4 literals.
 
-fpng's decompressor validates all of these constraints during decompression, and if any of them are violated it will return `FPNG_DECODE_NOT_FPNG`.
+fpng's decompressor validates all of these constraints during decompression even if the fdEC market is present, and if any of them are violated it will return `FPNG_DECODE_NOT_FPNG`.
