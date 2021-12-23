@@ -18,8 +18,8 @@ This chunk indicates that the PNG file conforms to the following constraints whi
 * colour type must be either 2 (truecolor) or 6 (truecolor with alpha)
 * bit depth must be 8
 * compression, filter, and interlace methods must all be 0
-* Only one IDAT chunk
 * No tRNS (transparency) chunk (the decompressor currently ignores it, and the compressor never writes it).
+* Only one IDAT chunk
 
 The compressed [zlib stream](https://datatracker.ietf.org/doc/html/rfc1950) must conform to the following constraints:
 * The zlib stream (which appears at the start of the IDAT chunk) must start with 0x78, 0x01
