@@ -25,7 +25,7 @@ This chunk indicates that the PNG file conforms to the following constraints whi
 
 The compressed [zlib stream](https://datatracker.ietf.org/doc/html/rfc1950) must conform to the following constraints:
 * The zlib stream (which appears at the start of the IDAT chunk) must start with the bytes 0x78, 0x01
-* The [Deflate](https://www.rfc-editor.org/rfc/rfc1951.pdf) stream can only utilize one or more raw (uncompressed) blocks (BTYPE=0), or a single dynamic block (BTYPE=2). Static or "fixed" Huffman tables ((BTYPE=1) are not supported.
+* The [Deflate](https://www.rfc-editor.org/rfc/rfc1951.pdf) stream can only utilize one or more raw (uncompressed) blocks (BTYPE=0), or a single dynamic block (BTYPE=2). Static or "fixed" Huffman tables (BTYPE=1) are not supported.
 
 Constraints for uncompressed Huffman blocks:
 * All [PNG filter](https://www.w3.org/TR/PNG/#9Filters) bytes (that proceed each scanline) must be 0 (no filter).
