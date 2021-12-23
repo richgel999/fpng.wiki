@@ -39,5 +39,7 @@ For 32bpp files, match lengths 3,5,6,7,9,10 must be unused.
 * Matches only occur against the previous pixel, using a match distance of 3 or 4 bytes, and must be a multiple of 3/4 bytes.
 * Matches cannot cross scanlines.
 * Pixels must always be coded using 3 or 4 literals.
+* Currently, fpng never writes a tRNS (transparency) chunk, and the decompressor ignores it.
 
 fpng's decompressor validates all of these constraints during decompression, and if any of them are violated it will return `FPNG_DECODE_NOT_FPNG`.
+
