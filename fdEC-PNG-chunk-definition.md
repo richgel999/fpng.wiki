@@ -9,7 +9,7 @@ The bytes of this PNG chunk are:
 0xE5, 0xAB, 0x62, 0x99
 ```
 
-The length field is 5 bytes. The first four bytes of the chunk's data field are a four byte random number (82, 36, 147, 227), and the 5th byte is FPNG_FDEC_VERSION, which is currently always 0.
+The length field is 5 bytes. The first four bytes of the chunk's data field are a four byte random number (82, 36, 147, 227), and the 5th byte is `FPNG_FDEC_VERSION`, which is currently always 0x00.
 
 The fdEC chunk must appear before the first IDAT chunk, and can only appear once.
 
