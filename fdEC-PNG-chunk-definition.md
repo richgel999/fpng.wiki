@@ -30,7 +30,7 @@ Constraints for uncompressed Huffman blocks:
 
 Constraints for dynamic Huffman blocks: 
 * The first scanline's PNG filter byte must be 0 (no filtering). Subsequent scanlines must use PNG filter #2 (previous scanline).
-* The maximum permitted code size is 12 bits.
+* The maximum permitted code size is 12 bits (not 15 in standard Deflate).
 * The LZ match length Huffman symbol table cannot have non-zero entries for unsupported match lengths
 For 24bpp files, match lengths 4,5,7,10 must be unused (i.e. have code lengths of 0 bits).
 For 32bpp files, match lengths 3,5,6,7,9,10 must be unused.
