@@ -28,7 +28,7 @@ Constraints for uncompressed Huffman blocks:
 * All [PNG filter](https://www.w3.org/TR/PNG/#9Filters) bytes (that proceed each scanline) must be 0 (no filter).
 
 Constraints for dynamic Huffman blocks: 
-* The first scanline PNG filter byte must be 0. Subsequent scanlines must use PNG filter #2 (previous scanline).
+* The first scanline's PNG filter byte must be 0 (no filtering). Subsequent scanlines must use PNG filter #2 (previous scanline).
 * The maximum permitted code size is 12 bits.
 * The LZ match length Huffman symbol table cannot have non-zero entries for unsupported match lengths
 For 24bpp files, match lengths 4,5,7,10 must be unused (i.e. have code lengths of 0 bits).
