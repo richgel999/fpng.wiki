@@ -19,6 +19,7 @@ This chunk indicates that the PNG file conforms to the following constraints whi
 * bit depth must be 8
 * compression, filter, and interlace methods must all be 0
 * Only one IDAT chunk
+* No tRNS (transparency) chunk (the decompressor currently ignores it, and the compressor never writes it).
 
 The compressed [zlib stream](https://datatracker.ietf.org/doc/html/rfc1950) must conform to the following constraints:
 * The zlib stream (which appears at the start of the IDAT chunk) must start with 0x78, 0x01
@@ -39,7 +40,6 @@ For 32bpp files, match lengths 3,5,6,7,9,10 must be unused.
 * Matches only occur against the previous pixel, using a match distance of 3 or 4 bytes, and must be a multiple of 3/4 bytes.
 * Matches cannot cross scanlines.
 * Pixels must always be coded using 3 or 4 literals.
-* Currently, fpng never writes a tRNS (transparency) chunk, and the decompressor ignores it.
 
 fpng's decompressor validates all of these constraints during decompression, and if any of them are violated it will return `FPNG_DECODE_NOT_FPNG`.
 
