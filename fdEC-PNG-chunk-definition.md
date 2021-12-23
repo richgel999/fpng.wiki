@@ -25,7 +25,7 @@ The compressed [zlib stream](https://datatracker.ietf.org/doc/html/rfc1950) must
 * The [Deflate](https://www.rfc-editor.org/rfc/rfc1951.pdf) stream can only utilize one or more raw (uncompressed) blocks, or a single dynamic block. Static Huffman tables are not supported.
 
 Constraints for uncompressed Huffman blocks:
-* All PNG filter bytes (that proceed each scanline) must be 0 (no filter).
+* All [PNG filter](https://www.w3.org/TR/PNG/#9Filters) bytes (that proceed each scanline) must be 0 (no filter).
 
 Constraints for dynamic Huffman blocks: 
 * The first scanline PNG filter byte must be 0. Subsequent scanlines must use PNG filter #2 (previous scanline).
