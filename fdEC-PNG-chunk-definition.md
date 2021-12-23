@@ -38,10 +38,10 @@ Constraints for the single dynamic Huffman block:
 For 24bpp files, match lengths 4,5,7,10 must be unused (i.e. have code lengths of 0 bits).
 For 32bpp files, match lengths 3,5,6,7,9,10 must be unused.
 * The LZ match distance Huffman symbol table can only have one non-zero code length. For 24bpp files, the distance symbol corresponding to match distance 3 must be 1 bit, and for 32bpp files the symbol for distance 4 must be 1 bit.
-* A single literal must always be used to encode the PNG filter byte that proceeds each scanline's compressed data.
-* The first pixel of each scanline must always be coded using 3 or 4 literals, never a match.
+* A single literal must be used to encode the PNG filter byte that proceeds each scanline's compressed data.
+* The first pixel of each scanline must be coded using 3 or 4 literals, never a match.
 * LZ matches only occur against the previous pixel, using a match distance of 3 or 4 bytes only, and must be a multiple of 3/4 bytes.
 * LZ matches cannot cross scanlines.
-* Pixels must always be coded using 3 or 4 literals.
+* Pixels must be coded using 3 or 4 literals.
 
 fpng's decompressor validates all of these constraints during decompression even if the fdEC market is present, and if any of them are violated it will return `FPNG_DECODE_NOT_FPNG`.
