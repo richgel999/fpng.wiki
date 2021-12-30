@@ -43,7 +43,7 @@ For 32-bpp files, match lengths 3,5,6,7,9,10 must be unused.
 * The first pixel of each scanline must be coded using 3 or 4 LZ literals, never a match.
 * LZ matches only occur against the previous pixel, using a match distance of 3 or 4 bytes only, and must be a multiple of 3/4 bytes.
 * LZ matches cannot cross scanlines.
-* The maximum match length is 258 bytes (86 pixels) for 24-bpp files, and 256 (64 pixels) for 32-bpp files. Note the current fpng encoder uses a maximum match length of 255 bytes (85 pixels) for 24-bpp files, and 252 bytes (63 pixels) for 32-bpp files, in both single pass and two pass modes.
+* The maximum match length is 258 bytes (86 pixels) for 24-bpp files, and 256 (64 pixels) for 32-bpp files. Note the current fpng encoder uses a maximum match length of 255 bytes (85 pixels) for 24-bpp files, and 252 bytes (63 pixels) for 32-bpp files.
 
 fpng's decompressor validates all of these constraints during decompression even if the fdEC market is present, and if any of them are violated it will return `FPNG_DECODE_NOT_FPNG`. A fully compliant/general purpose PNG decoder should be used if the file violates any of these constraints.
 
