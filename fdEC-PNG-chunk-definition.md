@@ -1,4 +1,4 @@
-fpng writes PNG files containing a special "fdEC" chunk that the decompressor looks for before it tries to decompress the file. This chunk indicates that the file follows a number of constraints which allow for [fast Huffman decoding](https://fastcompression.blogspot.com/2015/10/huffman-revisited-part-4-multi-bytes.html) and a greatly simplified decompressor.
+fpng writes PNG files containing a special "fdEC" chunk that the decompressor looks for before it tries to decompress the file. This chunk indicates that the file follows a number of constraints which allow for [fast Huffman decoding](https://fastcompression.blogspot.com/2015/10/huffman-revisited-part-4-multi-bytes.html) and a greatly simplified and faster decompressor.
 
 This chunk is marked as "ancillary", currently "private", and "do not copy" (see the PNG spec [here](https://www.w3.org/TR/PNG/#12Use-of-private-chunks)).
 
