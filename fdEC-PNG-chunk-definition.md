@@ -35,7 +35,7 @@ Constraints for the single dynamic Huffman block:
 * The first scanline's PNG filter byte must be 0 (no filtering). Subsequent scanlines must use PNG filter #2 (previous scanline).
 * A single LZ literal must be used to encode the PNG filter byte that proceeds each scanline's compressed data.
 * Pixels must be coded using groups of 3 (24-bpp) or 4 (32-bpp) LZ literals only.
-* The maximum permitted Huffman code size is 12 bits, not 15 bits as in standard Deflate. Use [Length-Limited Prefix Codes](https://create.stephan-brumme.com/length-limited-prefix-codes/) to achieve this constraint.
+* The maximum permitted Huffman code size is 12 bits, not 15 bits as in standard Deflate. Use [Length-Limited Prefix Codes](https://create.stephan-brumme.com/length-limited-prefix-codes/).
 * The LZ match length Huffman symbol table cannot have non-zero entries for unsupported match lengths
 For 24-bpp files, match lengths 4,5,7,10 must be unused (i.e. have code lengths of 0 bits).
 For 32-bpp files, match lengths 3,5,6,7,9,10 must be unused.
