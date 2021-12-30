@@ -34,19 +34,19 @@ Constraints for uncompressed Huffman blocks:
 Constraints for the single dynamic Huffman block:
 * The first scanline's PNG filter byte must be 0 (no filtering). Subsequent scanlines must use PNG filter #2 (previous scanline).
 * A single LZ literal must be used to encode the PNG filter byte that proceeds each scanline's compressed data.
-* Pixels must be coded using groups of 3 (24bpp) or 4 (32bpp) LZ literals only.
+* Pixels must be coded using groups of 3 (24-bpp) or 4 (32-bpp) LZ literals only.
 * The maximum permitted Huffman code size is 12 bits, not 15 bits as in standard Deflate. Use [Length-Limited Prefix Codes](https://create.stephan-brumme.com/length-limited-prefix-codes/) to achieve this constraint.
 * The LZ match length Huffman symbol table cannot have non-zero entries for unsupported match lengths
-For 24bpp files, match lengths 4,5,7,10 must be unused (i.e. have code lengths of 0 bits).
-For 32bpp files, match lengths 3,5,6,7,9,10 must be unused.
-* The LZ match distance Huffman symbol table can only have one non-zero code length. For 24bpp files, the distance symbol corresponding to match distance 3 must be 1 bit, and for 32bpp files the symbol for distance 4 must be 1 bit.
+For 24-bpp files, match lengths 4,5,7,10 must be unused (i.e. have code lengths of 0 bits).
+For 32-bpp files, match lengths 3,5,6,7,9,10 must be unused.
+* The LZ match distance Huffman symbol table can only have one non-zero code length. For 24-bpp files, the distance symbol corresponding to match distance 3 must be 1 bit, and for 32-bpp files the symbol for distance 4 must be 1 bit.
 * The first pixel of each scanline must be coded using 3 or 4 LZ literals, never a match.
 * LZ matches only occur against the previous pixel, using a match distance of 3 or 4 bytes only, and must be a multiple of 3/4 bytes.
 * LZ matches cannot cross scanlines.
 
 fpng's decompressor validates all of these constraints during decompression even if the fdEC market is present, and if any of them are violated it will return `FPNG_DECODE_NOT_FPNG`.
 
-Example [pngcheck](http://www.libpng.org/pub/png/apps/pngcheck.html) output on a 24bpp fpng file (from the downsized version of "bridge" in the README.md file):
+Example [pngcheck](http://www.libpng.org/pub/png/apps/pngcheck.html) output on a 24-bpp fpng file (from the downsized version of "bridge" in the README.md file):
 
 ```
 File: j:\dev\example.png (1479224 bytes)
