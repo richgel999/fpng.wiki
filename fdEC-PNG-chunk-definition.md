@@ -2,7 +2,7 @@ fpng writes PNG files containing a special "fdEC" chunk that the decompressor lo
 
 This chunk is marked as "ancillary", currently "private", and "do not copy" (see the PNG spec [here](https://www.w3.org/TR/PNG/#12Use-of-private-chunks)). Other PNG readers will ignore this chunk, but fpng will only decompress PNG files that have this chunk and don't violate any of the implied constraints.
 
-The bytes of this PNG chunk (including the PNG chunk length/type and CRC-32 fields) are:
+The bytes of this PNG chunk (including the PNG chunk length/type and CRC-32 fields) are (from first to last in sequence, i.e. the first three bytes are 0,0,0):
 
 ```
 0, 0, 0, 5, 
