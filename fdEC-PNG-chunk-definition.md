@@ -15,7 +15,7 @@ The length field is 5 bytes. The first four bytes of the chunk's data field are 
 
 The fdEC chunk must appear before the first IDAT chunk, and can only appear once.
 
-This chunk indicates that the PNG file conforms to the following constraints which allow for very fast, simplified, low memory decoding:
+This chunk indicates that the PNG file conforms to the following constraints:
 
 * colour type must be either 2 (truecolor) or 6 (truecolor with alpha)
 * bit depth must be 8
