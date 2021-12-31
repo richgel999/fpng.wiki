@@ -102,3 +102,7 @@ File: j:\dev\example.png (1479224 bytes)
   chunk IEND at offset 0x169230, length 0
 No errors detected in j:\dev\example.png (4 chunks, 29.1% compression).
 ```
+
+## License
+
+This file uses the [unlicense](https://unlicense.org/).
