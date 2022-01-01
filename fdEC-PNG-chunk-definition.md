@@ -42,7 +42,8 @@ For 24-bpp files, match lengths 4,5,7,10 must be unused (i.e. have code lengths 
 
 For 32-bpp files, match lengths 3,5,6,7,9,10 must be unused.
 
-* The LZ match distance Huffman symbol table can only have one non-zero code length. For 24-bpp files, the distance symbol corresponding to match distance 3 must be 1 bit, and for 32-bpp files the symbol for distance 4 must be 1 bit.
+* The LZ match distance Huffman symbol table can only have one non-zero code length. For 24-bpp files, the distance symbol corresponding to match distance 3 must be 1 bit, and for 32-bpp files the symbol for distance 4 must be 1 bit. The value of this symbol is always 0, so an encoder can always write a single 0 bit for the match distance and the decoder can just skip the bit.
+
 * The first pixel of each scanline must be coded using 3 or 4 LZ literals, never a match.
 * LZ matches only occur against the previous pixel, using a match distance of 3 or 4 bytes only, and must be a multiple of 3/4 bytes.
 * LZ matches cannot cross scanlines.
