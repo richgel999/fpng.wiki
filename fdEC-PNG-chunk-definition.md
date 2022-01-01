@@ -37,8 +37,11 @@ Constraints for the single dynamic Huffman block:
 * Pixels must be coded using groups of 3 (24-bpp) or 4 (32-bpp) LZ literals only. LZ matches may never be used to partially code pixels.
 * The maximum permitted Huffman code size is 12 bits, not 15 bits as in standard Deflate. Use [Length-Limited Prefix Codes](https://create.stephan-brumme.com/length-limited-prefix-codes/).
 * The LZ match length Huffman symbol table cannot have non-zero entries for unsupported match lengths
+
 For 24-bpp files, match lengths 4,5,7,10 must be unused (i.e. have code lengths of 0 bits).
+
 For 32-bpp files, match lengths 3,5,6,7,9,10 must be unused.
+
 * The LZ match distance Huffman symbol table can only have one non-zero code length. For 24-bpp files, the distance symbol corresponding to match distance 3 must be 1 bit, and for 32-bpp files the symbol for distance 4 must be 1 bit.
 * The first pixel of each scanline must be coded using 3 or 4 LZ literals, never a match.
 * LZ matches only occur against the previous pixel, using a match distance of 3 or 4 bytes only, and must be a multiple of 3/4 bytes.
