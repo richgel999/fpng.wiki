@@ -44,7 +44,7 @@ For 32-bpp files, match lengths 3,5,6,7,9,10 must be unused.
 
 * The LZ match distance Huffman symbol table can only have one non-zero code length. For 24-bpp files, the distance symbol corresponding to match distance 3 must be 1 bit, and for 32-bpp files the symbol for distance 4 must be 1 bit. The value of this symbol is always 0, so an encoder can always write a single 0 bit for the match distance and the decoder can just skip the bit.
 
-Update: wuffs decoder currently has a [bug](https://github.com/google/wuffs/issues/66) and won't accept distance tables with only one valid distance code (which is valid according to the Deflate spec). As a workaround, fpng now writes distance tables with two valid codes, and the Huffman code for the only distance actually used (either 3 or 4) is always "0".
+Update: wuffs decoder currently has a [bug](https://github.com/google/wuffs/issues/66) and won't accept distance tables with only one valid distance code (which is valid according to the Deflate spec). As a workaround, fpng now writes distance tables with two valid codes, and the Huffman code length for the only distance actually used (either 3 or 4) is always 1-bit and "0".
 
 * The first pixel of each scanline must be coded using 3 or 4 LZ literals, never a match.
 * LZ matches only occur against the previous pixel, using a match distance of 3 or 4 bytes only, and must be a multiple of 3/4 bytes.
